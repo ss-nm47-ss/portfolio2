@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Haruna Inoue | Portfolio</title>
+  <meta name="description" content="Thinking in Public - 井上温那 ポートフォリオ" />
+  <style>
+    :root{
+      --bg:#fff5f0;
+      --text:#2d1810;
+      --muted:#8b6b5f;
+      --hair:#ffd9c9;
+      --accent:#ff9d7a;
+      --accent-light:#ffe5db;
+      --max:980px;
+      --pad:28px;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(255,157,122,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+      line-height:1.65;
+      letter-spacing:.01em;
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad);}
+    .section{padding:88px 0;}
+    .center{display:flex; align-items:center; justify-content:center; text-align:center;}
+    .stack{display:flex; flex-direction:column; gap:18px;}
+    .tiny{font-size:12px; color:var(--muted);}
+    .muted{color:var(--muted);}
+    .hair{border-top:1px solid var(--hair);}
+    .spacer{height:16px;}
+
+    /* ===================== */
+    /* SCROLL ANIMATIONS     */
+    /* ===================== */
+
+    /* 左から */
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    /* 右から */
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    /* 下から */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    /* スケールで広がる */
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.88);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    /* 遅延クラス */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* 発火後 */
+    .revealed {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Hero */
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(255,245,240,.92);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,217,201,.6);
+    }
+    .nav{
+      height:58px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      font-size:13px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:#2d1810;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px; background:#ff9d7a; display:inline-block;
+    }
+    nav a{
+      font-size:13px;
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    nav a:hover{background:#ffe5db; color:#2d1810;}
+
+    .hero{
+      min-height:calc(100vh - 58px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .hero-inner{
+      width:100%;
+      max-width:860px;
+      padding:92px 0;
+    }
+    h1{
+      margin:0;
+      font-weight:600;
+      font-size:44px;
+      letter-spacing:.02em;
+    }
+    .subtitle{
+      margin:10px 0 0;
+      font-size:15px;
+      color:var(--muted);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .tagline{
+      margin:26px 0 0;
+      font-size:18px;
+      max-width:44ch;
+      margin-left:auto; margin-right:auto;
+    }
+
+    /* Bio Accordion */
+    .bio-accordion {
+      max-width: 800px;
+      margin: 32px auto 0;
+      text-align: left;
+    }
+    .bio-toggle {
+      width: 100%;
+      background: none;
+      border: 1px solid var(--hair);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      color: var(--text);
+    }
+    .bio-toggle:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+    .bio-toggle strong {
+      font-size: 15px;
+      letter-spacing: 0.05em;
+    }
+    .bio-toggle .icon {
+      font-size: 12px;
+      color: var(--accent);
+      transition: transform 0.4s ease;
+    }
+    .bio-accordion.is-open .icon {
+      transform: rotate(180deg);
+    }
+    .bio-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+    }
+    .bio-accordion.is-open .bio-content {
+      max-height: 4000px;
+      opacity: 1;
+      padding-top: 24px;
+    }
+    .bio-inner {
+      padding: 0 20px 40px;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+    .bio-inner p {
+      margin-bottom: 24px;
+    }
+    .bio-inner strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .hover-wrap{
+      position:relative;
+      display:inline-block;
+      cursor:pointer;
+    }
+    .hover-img{
+      position:absolute;
+      top:100%;
+      left:0;
+      margin-top:10px;
+      width:220px;
+      opacity:0;
+      transform:translateY(10px);
+      transition:all .3s ease;
+      pointer-events:none;
+      z-index: 10;
+    }
+    .hover-wrap:hover .hover-img{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Works */
+    .kicker{
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin:0 0 14px;
+    }
+    h2{
+      margin:0;
+      font-size:22px;
+      font-weight:600;
+      letter-spacing:.02em;
+    }
+    .lead{
+      margin:14px auto 0;
+      max-width:64ch;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    figure{
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      padding:56px 0;
+    }
+    .frame{
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:#fffaf7;
+      max-width:420px;
+      border:1px solid rgba(255,157,122,.15);
+      box-shadow:var(--shadow);
+      margin:0 auto;
+      height:460px;
+      display:flex;
+      align-items:center;  
+      justify-content:center;
+    }
+    .img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+    .caption{
+      max-width:72ch;
+      margin:0 auto;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+    }
+    .caption strong{
+      color:#2d1810;
+      font-weight:600;
+    }
+
+    /* Category divider */
+    .category-section{
+      margin-top:88px;
+    }
+    .category-section:first-child{
+      margin-top:68px;
+    }
+
+    /* Three blocks */
+    .three-blocks{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:34px;
+      max-width:960px;
+      margin:0 auto;
+    }
+    .block{
+      background:#fffaf7;
+      border:1px solid rgba(255,157,122,.15);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 6px 20px rgba(255,157,122,.08);
+    }
+    .block-number{
+      font-size:11px;
+      letter-spacing:.2em;
+      color:var(--accent);
+      font-weight:600;
+      margin-bottom:12px;
+    }
+    .block-title{
+      font-size:16px;
+      font-weight:600;
+      color:var(--text);
+      margin:0 0 16px;
+    }
+    .block-content{
+      font-size:14px;
+      line-height:1.75;
+      color:var(--muted);
+    }
+    .block-content p{ margin:0 0 14px; }
+    .block-content p:last-child{ margin:0; }
+    .block-content strong{ color:var(--text); font-weight:600; }
+
+    /* Motivation */
+    .motivation-block{ margin-bottom:48px; }
+    .motivation-block:last-child{ margin-bottom:0; }
+    .motivation-label{
+      font-size:11px;
+      letter-spacing:.2em;
+      color:var(--accent);
+      font-weight:600;
+      margin-bottom:10px;
+      text-transform:uppercase;
+    }
+    .motivation-title{
+      font-size:18px;
+      font-weight:600;
+      color:var(--text);
+      margin:0 0 12px;
+    }
+    .motivation-text{
+      font-size:14px;
+      line-height:1.85;
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Interest */
+    .interest-box{
+      background:#fffaf7;
+      border:1px solid rgba(255,157,122,.15);
+      border-radius:var(--radius);
+      padding:32px;
+      box-shadow: 0 8px 24px rgba(255,157,122,.1);
+    }
+    .interest-text{
+      font-size:14px;
+      line-height:1.85;
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+    .interest-text:last-child{ margin-bottom:0; }
+    .interest-text strong{ color:var(--text); font-weight:600; }
+
+    /* Carousel */
+    .carousel-container{
+      position:relative;
+      margin-top:24px;
+      max-width:100%;
+    }
+    .carousel-wrapper{
+      overflow:hidden;
+      border-radius:var(--radius);
+    }
+    .carousel-track{
+      display:flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .carousel-slide{
+      min-width:100%;
+      flex-shrink:0;
+    }
+    .carousel-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,245,240,.95);
+      backdrop-filter: blur(8px);
+      color:var(--accent);
+      font-size:32px;
+      line-height:1;
+      cursor:pointer;
+      z-index:2;
+      box-shadow: 0 4px 12px rgba(255,157,122,.2);
+      transition: all 0.2s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .carousel-btn:hover{
+      background:#ffe5db;
+      box-shadow: 0 6px 16px rgba(255,157,122,.3);
+    }
+    .carousel-btn:active{ transform:translateY(-50%) scale(0.95); }
+    .carousel-prev{ left:16px; }
+    .carousel-next{ right:16px; }
+    .carousel-dots{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:24px;
+    }
+    .carousel-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      border:none;
+      background:var(--hair);
+      cursor:pointer;
+      transition: all 0.3s ease;
+      padding:0;
+    }
+    .carousel-dot:hover{ background:#ffc9b5; }
+    .carousel-dot.active{
+      background:var(--accent);
+      width:24px;
+      border-radius:5px;
+    }
+
+    footer{
+      padding:48px 0 64px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+
+    @media (max-width: 560px){
+      .wrap{padding:0 18px;}
+      .section{padding:72px 0;}
+      h1{font-size:34px;}
+      .tagline{font-size:16px;}
+      figure{padding:46px 0;}
+      nav{display:none;}
+      .category-section{margin-top:68px;}
+      .three-blocks{grid-template-columns: 1fr;}
+      .block{padding:22px;}
+      .motivation-block{margin-bottom:38px;}
+      .interest-box{padding:24px;}
+      .carousel-btn{ width:40px; height:40px; font-size:28px; }
+      .carousel-prev{left:8px;}
+      .carousel-next{right:8px;}
+    }
+
+    html{scroll-behavior:smooth;}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="dot"></span>
+        <span>Haruna Inoue</span>
+      </a>
+      <nav aria-label="Site">
+        <a href="#manifest">About</a>
+        <a href="#works">Works</a>
+        <a href="#fit">Motivation</a>
+        <a href="#interest">Interest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="wrap hero-inner center">
+      <div class="stack">
+        <div>
+          <h1>井上 温那</h1>
+          <div class="subtitle">Thinking in Public</div>
+        </div>
+        <p class="tagline">等身大の私</p>
+        <div class="tiny muted">Scroll</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hair"></div>
+
+  <!-- Manifest -->
+  <section id="manifest" class="section">
+    <div class="wrap center">
+      <div class="stack" style="max-width:860px;">
+        <div class="kicker reveal-up">About</div>
+        <h2 class="reveal-up delay-1">これまでの私</h2>
+        <p class="lead reveal-up delay-2">＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋</p>
+        <div class="bio-accordion reveal-up delay-3">
+          <button class="bio-toggle" id="bioToggle">
+            <strong>― About us ―</strong>
+            <span class="tiny muted">click for details</span>
+            <span class="icon">↓</span>
+          </button>
+          <div class="bio-content">
+            <div class="bio-inner">
+              <p><strong>幼少期</strong>
+              東京都
+              <span class="hover-wrap">日野市に<img class="hover-img" src="./01tokyomap_hino.png"></span>
+生まれる。父は海外に行くことが多く、<span class="hover-wrap">祖母のいる福岡<img class="hover-img" src="./IMG_1763.jpg"></span>で過ごすことも多かった。祖母が公文の先生だったこともあり、自然と公文を始めた。計算や国語の基礎を積み重ねる日々は特別ではなかったが、「できるようになる感覚」を早くから知った時間だった。</p>
+
+              <p><strong>小学生</strong>
+              小1で転校。大きな混乱はなかったが、環境が変わる違和感は静かに残った。放課後はプール、公文、書道。プールは溺れたらかわいそうだという理由でやらせてくれたらしい。とてもありがたい。勉強は「やらされるもの」ではなく、習慣の一部だった。<br><br>
+              高学年になると、図書館で女性の伝記漫画ばかり読んだ。マリー・キュリー、エリザベス女王、向井千秋。「女性でもここまで行ける」という事実に、強く心を動かされた。今でもなんだか鮮明に覚えている。<br><br>
+              中学受験を決めた。塾の体験が楽しく父に行きたいと言った。特に何も考えず、通い続けていたため、成績は悪かった。通っていた塾に男の子しかいなかったため、その子たちとよくしゃべっていたら、女の子の友達がいなくなった。きっとそれだけでなく、性格が悪かったのだろう。６年の12月に突然志望校を変更する。説明会にも行かず、誰かに勧められたわけでもない。ただ直感で「ここだ」と決めた。2月1日と2日の両日を同じ学校に賭けたが、不思議と迷いはなかった。</p>
+
+              <p><strong>中学生</strong>
+              渋谷教育学園渋谷での6年間が始まる。往復2時間以上の通学は大変だったが、その分学校で過ごす時間は濃くなった。初めての経験ばかりだったが、今でも<span class="hover-wrap">カフェテリアのあの匂い<img class="hover-img" src="./about_facilities06.jpg"></span>は覚えている。<br><br>
+              <span class="hover-wrap">文化祭ではロッカー装飾<img class="hover-img" src="./IMG_1765.jpg"></span>を担当し、障子を制作。制約の中で構造を考え、形にしていく工程に面白さを感じた。思い描いたものが実際に立ち上がる経験だった。<br><br>
+              企業企画部へのコンペ形式授業も印象に残っている。面白い案を出すだけでは足りない。どう実現するか、穴をどう埋めるか。机上の空論で終わらせない思考を学んだ。</p>
+
+              <p><strong>高校生</strong>
+              理系を選択し、数学や図形が得意だった。一方で、他人と自分を比べて自信を失うことが増えた。<br><br>
+              家を出て一週間過ごしたこともある。自分がなくなっていく感覚の中で、限界と向き合った時間だった。<br><br>
+              友人の言葉が残っている。「謙遜と卑下は違う」「人の良さを見つけられることはあなたの良さ」。少しずつ立ち直り、学級委員長を務め、SDGs関連の国際会議にも参加した。<br><br>
+              校長講話で聞いた「学ぶとはまねること」という言葉も心に残っている。他人の考えを理解し、取り入れ、その上で自分の考えが形成される。他人軸と自分軸が対立ではなく、重なり得ることを知った。<br><br>
+              高3で物理から生物へ進路変更。遅れて学ぶことへの不安はなかった。生物が進化し続ける学問であることに惹かれた。同時に、優れた知識も伝え方次第で届かなくなると気づいた。<br><br>
+              知識をどうすれば届く形にできるか。それを考えたいと思い、東京理科大学経営学部国際デザイン経営学科を志望。環境を変えたくて北海道長万部を選んだのも、自分なりの決断だった。と思いたい。</p>
+
+              <p><strong>大学1年（長万部）</strong>
+              <span class="hover-wrap">一年間の寮生活<img class="hover-img" src="./.jpg"></span>。他人と暮らす中で、「一人の時間」と「感謝」を意識した。<br><br>
+              デザイン思考の授業では、まちあるきから始まり「シェア図書館」という構想へ。ただ本を置くだけでは人は集まらない。動きながら失敗しながら関係を築くことを学んだ。
+              ある町の方が「理科大生と関わるうちに娘と話せるようになった」と涙ぐんだ。成果物よりも、場が人を変えることの重みを知った瞬間だった。</p>
+
+              <p><strong>大学2・3年（東京）</strong>
+              <span class="hover-wrap">東京ドームホテルの宴会部門でアルバイト<img class="hover-img" src="./IMG_1770.jpg"></span>。後輩指導に悩み、毎回フィードバックメモを作成。「目的を伝える」「できた点を褒める」を徹底し、相談される存在へと変化した。<br><br>
+              学業ではGPA3.0以上を維持。週5の授業と週5の勤務。体調を崩しかけた経験から、「感情ではなく仕組みで整える」方法を作った。睡眠確保、予定の一元管理、作業の分解。崩れない状態を設計する力を身につけた。<br><br>
+              デッサンの授業では、部分と全体の往復を学ぶ。細部に寄れば全体が崩れ、全体を優先すれば細部が甘くなる。この往復が、思考そのものだと気づいた。</p>
+
+              <p><strong>そして今</strong>
+           　 </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2ブロック構成 -->
+    <div class="wrap" style="margin-top:52px;">
+      <div class="three-blocks">
+        <div class="block reveal-left delay-1">
+          <div class="block-number">01</div>
+          <h3 class="block-title">大学</h3>
+          <div class="block-content">
+            <p><strong>長万部</strong><br>北海道で１年間寮生活</p>
+            <p><strong>デッサン</strong><br>狭義のデザインの一端に触れる。後のアルバイトに対する考え方に影響を与える。</p>
+            <p><strong>AIガイドライン作成</strong><br>どう導入するかだけでなく、そういう判断基準で使うか。学生として考える。</p>
+          </div>
+        </div>
+        <div class="block reveal-up delay-2">
+          <div class="block-number">02</div>
+          <h3 class="block-title">バイト</h3>
+          <div class="block-content">
+            <p><strong>週5ずつの学業×ホテルアルバイト両立</strong><br>睡眠・ToDo・移動時間を固定して、GPA3.0以上を維持しつつ勤務を継続。<br>5か月連続して15万以上。</p>
+            <p><strong>皮膚科の診察補助</strong><br>相手が何を困っているのか、どんな症状なのか正確に把握する。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- Works -->
+  <section id="works" class="section">
+    <div class="wrap">
+      <div class="center reveal-up" style="flex-direction:column;">
+        <div class="kicker">Works</div>
+        <h2>Visual Notes / Thinking Artifacts</h2>
+        <p class="lead">＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋　＋</p>
+      </div>
+
+      <!-- あれこれ -->
+      <div class="category-section">
+        <div class="center reveal-up" style="flex-direction:column;">
+          <div class="kicker">あれこれ</div>
+          <h2 style="font-size:19px;">適当</h2>
+        </div>
+        <div class="carousel-container reveal-scale delay-2">
+          <button class="carousel-btn carousel-prev" aria-label="前へ" data-carousel="arekore">‹</button>
+          <button class="carousel-btn carousel-next" aria-label="次へ" data-carousel="arekore">›</button>
+          <div class="carousel-wrapper">
+            <div class="carousel-track" data-carousel="arekore">
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1742.jpg" alt="あれこれ1" /></div>
+                  <figcaption class="caption"><strong>もちもちの木：</strong>昔読んだ絵本に似ている気がした景色。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1746.jpg" alt="あれこれ2" /></div>
+                  <figcaption class="caption"><strong>たけのこの里：</strong>きのこの山よりたけのこの里派。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1748.jpg" alt="あれこれ3" /></div>
+                  <figcaption class="caption"><strong>苺のショートケーキ：</strong>年一のパティシエにしてくれる友達。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./S__23609349_0.jpg" alt="あれこれ4" /></div>
+                  <figcaption class="caption"><strong>年越し：</strong>25を過ぎるとまた一年おやすみです。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./S__23609351_0.jpg" alt="あれこれ5" /></div>
+                  <figcaption class="caption"><strong>ぼーっと：</strong>少しくらい携帯を触らなくったっていいじゃない。</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots" data-carousel="arekore">
+            <button class="carousel-dot active" data-index="0"></button>
+            <button class="carousel-dot" data-index="1"></button>
+            <button class="carousel-dot" data-index="2"></button>
+            <button class="carousel-dot" data-index="3"></button>
+            <button class="carousel-dot" data-index="4"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日記 -->
+      <div class="category-section">
+        <div class="center reveal-up" style="flex-direction:column;">
+          <div class="kicker">ときどき日記</div>
+          <h2 style="font-size:19px;">途中も公開する</h2>
+        </div>
+        <div class="carousel-container reveal-scale delay-2">
+          <button class="carousel-btn carousel-prev" aria-label="前へ" data-carousel="nikki">‹</button>
+          <button class="carousel-btn carousel-next" aria-label="次へ" data-carousel="nikki">›</button>
+          <div class="carousel-wrapper">
+            <div class="carousel-track" data-carousel="nikki">
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1753.jpg" alt="音楽の記録" /></div>
+                  <figcaption class="caption"><strong>偶然の再生ボタン：</strong><br>音楽は私にとって昔から馴染み深いものではなかった。音痴かどうかリズムの取り方もわからず、触れることもなく過ごしてきた。だからテレビのドキュメンタリーとかでよく見る私はこの歌に励まされたと聞いても本当にそこまで影響受けるものなのかなぁと疑問すら持っていた。<br>しかしこの画像のNever grow upと言う曲は心に引っかかった。毎日聞いていた。<br>何がいいのかうまく伝える言葉と知識を持ち合わせてはいないが、それでも素敵だなぁと感じた。<br>もしかすると音楽が人を励ますのは曲そのものの力だけでなく、<br>どのタイミングで出会うかによるのかもしれない。私がこの曲に惹かれたようにスポーツ選手もまた自分にとってのその瞬間に巡り合ったのだろう。<br>音楽と無縁でいるつもりでもふとしたきっかけで引っかかることがある。<br>まるで興味のない内容の本でもタイトルだけ見て購入し、読み切ってしまうように<br>私もまた知らず知らずのうちに音楽の影響を受けているのかもしれないネ。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1754.jpg" alt="夜道の記録" /></div>
+                  <figcaption class="caption"><strong>吉祥寺、午前0時：</strong><br>吉祥寺で終電をなくして、12:00くらいに温かいコーヒーを片手にテクテク歩いて帰った。パンパンなお腹を抱えて幸せな気持ちで夜風に当たっていると<br>なんだかもう少し歩きたくなって結局1hくらいうろうろしてしまった。<br>昼間に見る景色が夜になることは不思議だった。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1755.jpg" alt="夕焼けの記録" /></div>
+                  <figcaption class="caption"><strong>いとをかし：</strong><br>行ったことのない場所も綺麗な景色も写真という技術によって、たいていは本物を見るより美しい。あの富士山だってナイアガラの滝だって一瞬を切り取った写真の方が感嘆したりする。<br>でも、桜は写真で見るより美しいと感じる事が多い。<br>古来より記録誰てきた日記やあらゆる書物には桜が咲いた、いとおかしなんて書いてあると聞いたような気がする。日本人ってそんなことをワクワクで日記に書いちゃうのはかわいいなあ。<br>春風で舞う花びらと共に、新たな一歩が静かに後押しされますように。　</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1756.jpg" alt="紫陽花の記録" /></div>
+                  <figcaption class="caption"><strong>雨上がりの境界線：</strong><br>最近紫陽花が咲いている。気温や土によって自然と色が変わるらしい。<br>雨が上がって晴れた後、びしょびしょのままそこにちゃんと咲いているこの感じ、強がって耐えているというよりちゃんと濡れてそのまま咲いている。それが潔く好きである。<br>雨が上がって紫陽花が見えなくなると夏はもうそこまで来ているのだろう。<br>そのときまで、少し濡れたまま笑っていられたらいいなあ。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1757.jpg" alt="メイクの記録" /></div>
+                  <figcaption class="caption"><strong>惹かれる方へ：</strong><br>こんなにたくさん色があると、似合わない色も一色くらいある。<br>だけど似合わないってわかっているのにどうしても使いたくなっちゃう。<br>使えば使うほど雰囲気崩れていくのに手を伸ばしてしまう。<br>どうしても気になって色とかラメの可愛さとか透明感とかずるいなあ。<br>パレットの中じゃいつも素敵なのになあ。遠くなる。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1750.jpg" alt="20歳の記録" /></div>
+                  <figcaption class="caption"><strong>数ミリの二十歳：</strong><br>20歳のお祝いをちょっと（？）遅れてしてもらいました。<br>私はそんなにいいのにと思う派ですが、美味しいものを食べれてよかったです。<br>祝われながら思い出したのは高校の研修に行く前の式典でした。<br>案の定そんなものいらないなと感じたあの瞬間と同じ気持ちでしたが、<br>ほんの少し背筋が伸びた今日は高校のころと比べて成長した部分なのかもしれません笑<br>20歳の昨日と20歳の今日、ほんの数ミリ大人の階段を上りました。</figcaption>
+                </figure>
+              </div>
+              <div class="carousel-slide">
+                <figure style="padding:46px 0;">
+                  <div class="frame"><img class="img" src="./IMG_1751.jpg" alt="模様替え" /></div>
+                  <figcaption class="caption"><strong>同じ部屋、違う景色：</strong><br>部屋が小さく、収納も少ないのでわーと言って一つ棚をもらって少し模様替えをした。<br>同じ部屋に同じ家具だけど「見え方」が変わる。<br>家族を友達だってきっと同じだと思う。<br>少し距離を変えたり、違う見方で接してみることで心地よさが生まれると思う。<br>一人暮らしをしたら意外と親と仲良くなった人もその例だと思う。<br>最も私は一人暮らしなんてしたことはないが…</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots" data-carousel="nikki">
+            <button class="carousel-dot active" data-index="0"></button>
+            <button class="carousel-dot" data-index="1"></button>
+            <button class="carousel-dot" data-index="2"></button>
+            <button class="carousel-dot" data-index="3"></button>
+            <button class="carousel-dot" data-index="4"></button>
+            <button class="carousel-dot" data-index="5"></button>
+            <button class="carousel-dot" data-index="6"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- Fit -->
+  <section id="fit" class="section">
+    <div class="wrap">
+      <div class="center reveal-up" style="flex-direction:column;">
+        <div class="kicker">Motivation</div>
+        <h2>八木澤研究室を志望する理由</h2>
+      </div>
+      <div style="margin-top:56px; max-width:820px; margin-left:auto; margin-right:auto;">
+        <div class="motivation-block reveal-left delay-1">
+          <div class="motivation-label">01 / 魅力を感じた点</div>
+          <h3 class="motivation-title">本気でやったことを受け止めてくれる環境</h3>
+          <p class="motivation-text">
+            多くの場面では、最終的な成果のみが評価対象になりやすい。一方で八木澤研究室は、完成物だけでなく、試行錯誤の過程そのものを議論の対象にしていると感じている。<br><br>
+            結果よりも、どのように考え、どこで迷い、どのように修正したかを扱う姿勢は、私のこれまでの姿勢と一致している。<br>
+            本気で向き合った思考のプロセスを、切り捨てずに検討できる環境で研究を行いたいと考えた。
+          </p>
+        </div>
+        <div class="motivation-block reveal-right delay-2">
+          <div class="motivation-label">02 / 自分の経験とのつながり</div>
+          <h3 class="motivation-title">自分が扱いたい問いを深められる場</h3>
+          <p class="motivation-text">
+            私は現在、「自分軸と他人軸のあいだで揺れる構造」に関心を持っている。
+            これまで周囲との関係の中で判断を重ねてきた経験から、その揺れには一定のパターンや構造があるのではないかと感じている。<br><br>
+            私自身が自分の判断軸がないことで悩んでいる。今ももがいていると言っても過言ではない。<br>
+            この今の気持ちや考えを今の２１歳の私が考えた結果をモノに表せられるのではないかと考えている。<br><br>
+            八木澤研究室の「形にしながら考える」姿勢は、抽象的な問いを具体化し、他者と共有可能な形に落とす訓練になると考えている。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- Interest -->
+  <section id="interest" class="section">
+    <div class="wrap">
+      <div class="center reveal-up" style="flex-direction:column;">
+        <div class="kicker">Interest</div>
+        <h2>現時点で関心があること</h2>
+        <p class="lead">― 自分軸と他人軸について ―</p>
+      </div>
+      <div style="margin-top:56px; max-width:720px; margin-left:auto; margin-right:auto;">
+        <div class="interest-box reveal-scale delay-1">
+          <p class="interest-text">私はこれまで、自分が何をしたいかよりも、「自分に似合うか」「他人に嫌われないか」を先に考えてきた。<br>ファッションも、学校選びも、アルバイトも。好きかどうかよりも、浮かないかどうか、正解に見えるかどうかを基準にしていた。周囲の期待に応えることはできても、「あなたはどうしたいの？」と聞かれたとき、言葉が出なかった。</p>
+          <p class="interest-text">両親のことを知り合いに話しているとき、「あなたの理想は何？もっと自分のことを考えな」と言われた。そのとき、自分の内側に答えがないことを初めて自覚した。</p>
+          <p class="interest-text">私は、自分の軸をはっきり持てずにいる。周囲の意見や期待に揺れ、そのたびに「これは本当に自分の判断なのか」と考え直す。自分軸を持つべきだと思うほど、逆にわからなくなることもある。</p>
+          <p class="interest-text">他人の言葉に影響される自分が嫌になることもあるし、かといって頑なに「自分はこうだ」と言い切ることもできない。どこまでが他人軸で、どこからが自分軸なのか。その境界は曖昧なまま、行き来している感覚がある。</p>
+          <p class="interest-text">けれど、この揺れをなかったことにはしたくない。他人軸で生きてきた時間も、私の選択だった。いまもがいているこの状態そのものに、何か構造があるのではないかと感じている。</p>
+          <p class="interest-text">軸が定まっていないからこそ、その揺れを観察し、形にしてみたい。どの瞬間に揺れ、どの瞬間に戻ろうとするのか。自分の軸を持てないという不安と向き合いながら、その不安を材料にして、ものとして残してみたい。</p>
+          <p class="interest-text">今回のゼミは、初めて「自分で決めた」選択だった。正解かどうかではなく、やりたいかどうかで選んだ。</p>
+          <p class="interest-text" style="margin-top:18px;"><strong>だから今、自分軸と他人軸の関係に関心がある。もがきながらでも、自分の判断基準が生まれる瞬間を可視化したい。</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span id="y"></span> Haruna Inoue</div>
+      <div class="spacer"></div>
+      <div class="tiny">Email / 8923012@ed.tus.ac.jp</div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // year
+      document.getElementById("y").textContent = new Date().getFullYear();
+
+      // Bio Accordion
+      const bioToggle = document.getElementById('bioToggle');
+      const bioAccordion = bioToggle.parentElement;
+      bioToggle.addEventListener('click', () => {
+        bioAccordion.classList.toggle('is-open');
+        const isOpen = bioAccordion.classList.contains('is-open');
+        bioToggle.querySelector('.tiny').textContent = isOpen ? '閉じる' : 'click for details';
+      });
+
+      // =====================
+      // Scroll Reveal
+      // =====================
+      const revealEls = document.querySelectorAll(
+        '.reveal-up, .reveal-left, .reveal-right, .reveal-scale'
+      );
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target); // 一度だけ発火
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      revealEls.forEach(el => observer.observe(el));
+
+      // =====================
+      // Carousel
+      // =====================
+      function initCarousel(carouselId) {
+        const track = document.querySelector(`.carousel-track[data-carousel="${carouselId}"]`);
+        const slides = Array.from(track.children);
+        const nextBtn = document.querySelector(`.carousel-next[data-carousel="${carouselId}"]`);
+        const prevBtn = document.querySelector(`.carousel-prev[data-carousel="${carouselId}"]`);
+        const dotsContainer = document.querySelector(`.carousel-dots[data-carousel="${carouselId}"]`);
+        const dots = Array.from(dotsContainer.children);
+        let currentIndex = 0;
+
+        function updateCarousel(index) {
+          const slideWidth = slides[0].getBoundingClientRect().width;
+          track.style.transform = `translateX(-${slideWidth * index}px)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+          });
+          currentIndex = index;
+        }
+
+        nextBtn.addEventListener('click', () => updateCarousel((currentIndex + 1) % slides.length));
+        prevBtn.addEventListener('click', () => updateCarousel(currentIndex === 0 ? slides.length - 1 : currentIndex - 1));
+        dots.forEach((dot, index) => dot.addEventListener('click', () => updateCarousel(index)));
+
+        let touchStartX = 0;
+        track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener('touchend', (e) => {
+          const diff = touchStartX - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 50) {
+            updateCarousel(diff > 0
+              ? (currentIndex + 1) % slides.length
+              : (currentIndex === 0 ? slides.length - 1 : currentIndex - 1)
+            );
+          }
+        }, { passive: true });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => updateCarousel(currentIndex), 250);
+        });
+      }
+
+      initCarousel('arekore');
+      initCarousel('nikki');
+
+    });
+  </script>
+</body>
+</html>
